@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Box, Button, Card, CardContent, Stack } from "@mui/material";
 import RestartAltRoundedIcon from "@mui/icons-material/RestartAltRounded";
 import SaveRoundedIcon from "@mui/icons-material/SaveRounded";
@@ -22,6 +22,7 @@ const initialMessages = [
 
 export default function ChatPage() {
   const [messages, setMessages] = useState(initialMessages);
+  const messagesRef = useRef(initialMessages);
   const [input, setInput] = useState("");
   const [stage, setStage] = useState("product");
   const [selectedProduct, setSelectedProduct] = useState(null);
@@ -47,7 +48,9 @@ export default function ChatPage() {
       role,
       text,
     };
-    setMessages((current) => [...current, message]);
+    const next = [...messagesRef.current, message];
+    messagesRef.current = next;
+    setMessages(next);
     return message;
   };
 
@@ -110,11 +113,12 @@ export default function ChatPage() {
   };
 
   const saveConversation = () => {
-    if (messages.length <= 1) return;
+    const latestMessages = messagesRef.current;
+    if (latestMessages.length <= 1) return;
     const conversation = {
       id: `${Date.now()}`,
       date: new Date().toISOString(),
-      messages,
+      messages: latestMessages,
       rating: overallFeedback.rating || 0,
       feedback: overallFeedback.feedback || "",
       responseFeedback: messageFeedback,
@@ -133,6 +137,10 @@ export default function ChatPage() {
       window.localStorage.setItem("past-conversations", JSON.stringify(next));
       window.localStorage.setItem("pastConversations", JSON.stringify(next));
       window.localStorage.setItem("conversations", JSON.stringify(next));
+      window.localStorage.setItem("chatHistory", JSON.stringify(next));
+      window.localStorage.setItem("chat-history", JSON.stringify(next));
+      window.localStorage.setItem("saved-conversations", JSON.stringify(next));
+      window.localStorage.setItem("savedConversations", JSON.stringify(next));
       return next;
     });
   };
@@ -140,6 +148,7 @@ export default function ChatPage() {
   const startNewConversation = () => {
     saveConversation();
     setMessages(initialMessages);
+    messagesRef.current = initialMessages;
     setInput("");
     setStage("product");
     setSelectedProduct(null);

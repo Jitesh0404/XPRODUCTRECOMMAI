@@ -14,7 +14,15 @@ import {
 import ChatRoundedIcon from "@mui/icons-material/ChatRounded";
 export default function HistoryPage() {
   const [conversations] = useState(() => {
-    const keys = ["past-conversations", "pastConversations", "conversations"];
+    const keys = [
+      "past-conversations",
+      "pastConversations",
+      "conversations",
+      "chatHistory",
+      "chat-history",
+      "saved-conversations",
+      "savedConversations",
+    ];
     for (const key of keys) {
       try {
         const stored = window.localStorage.getItem(key);
