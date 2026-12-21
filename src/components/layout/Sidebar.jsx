@@ -8,10 +8,9 @@ import {
 } from "@mui/material";
 import ChatRoundedIcon from "@mui/icons-material/ChatRounded";
 import HistoryRoundedIcon from "@mui/icons-material/HistoryRounded";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 export default function Sidebar() {
-  const navigate = useNavigate();
   const location = useLocation();
   return (
     <Box
@@ -30,8 +29,10 @@ export default function Sidebar() {
       </Typography>
       <List>
         <ListItemButton
+          component={Link}
+          to="/"
+          href="/"
           selected={location.pathname === "/"}
-          onClick={() => navigate("/")}
         >
           <ListItemIcon sx={{ minWidth: 36 }}>
             <ChatRoundedIcon />
@@ -39,8 +40,10 @@ export default function Sidebar() {
           <ListItemText primary="Chat" />
         </ListItemButton>
         <ListItemButton
+          component={Link}
+          to="/history"
+          href="/history"
           selected={location.pathname === "/history"}
-          onClick={() => navigate("/history")}
         >
           <ListItemIcon sx={{ minWidth: 36 }}>
             <HistoryRoundedIcon />

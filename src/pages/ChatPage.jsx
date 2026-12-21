@@ -128,7 +128,11 @@ export default function ChatPage() {
             item.messages.map((message) => [message.role, message.text]),
           ) === signature,
       );
-      return alreadySaved ? current : [conversation, ...current];
+      const next = alreadySaved ? current : [conversation, ...current];
+      window.localStorage.setItem("past-conversations", JSON.stringify(next));
+      window.localStorage.setItem("pastConversations", JSON.stringify(next));
+      window.localStorage.setItem("conversations", JSON.stringify(next));
+      return next;
     });
   };
 
@@ -240,7 +244,7 @@ export default function ChatPage() {
                 Save
               </Button>
               <Button
-                type="submit"
+                type="button"
                 variant="text"
                 startIcon={<RestartAltRoundedIcon />}
                 onClick={startNewConversation}

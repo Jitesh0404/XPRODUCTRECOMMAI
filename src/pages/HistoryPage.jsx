@@ -12,10 +12,22 @@ import {
   Typography,
 } from "@mui/material";
 import ChatRoundedIcon from "@mui/icons-material/ChatRounded";
-import { useLocalStorage } from "../hooks/useLocalStorage";
-
 export default function HistoryPage() {
-  const [conversations] = useLocalStorage("past-conversations", []);
+  const [conversations] = useState(() => {
+    const keys = ["past-conversations", "pastConversations", "conversations"];
+    for (const key of keys) {
+      try {
+        const stored = window.localStorage.getItem(key);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch {
+        // Ignore malformed localStorage entries and check the next key.
+      }
+    }
+    return [];
+  });
   const [ratingFilter, setRatingFilter] = useState("all");
 
   const filtered = useMemo(() => {
