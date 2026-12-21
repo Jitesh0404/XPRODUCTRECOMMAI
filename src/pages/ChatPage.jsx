@@ -72,12 +72,27 @@ export default function ChatPage() {
       feedback: overallFeedback.feedback || "",
       responseFeedback: messageFeedback,
     };
-    const signature = JSON.stringify(messages.map((message) => [message.role, message.text]));
-    const activeConversation = existing.find((item) =>
-      JSON.stringify(item.messages?.map((message) => [message.role, message.text]) || []) === signature,
+    const signature = JSON.stringify(
+      messages.map((message) => [message.role, message.text]),
+    );
+    const activeConversation = existing.find(
+      (item) =>
+        JSON.stringify(
+          item.messages?.map((message) => [message.role, message.text]) || [],
+        ) === signature,
     );
     const next = activeConversation
-      ? existing.map((item) => item === activeConversation ? { ...item, rating: snapshot.rating, feedback: snapshot.feedback, responseFeedback: snapshot.responseFeedback, messages } : item)
+      ? existing.map((item) =>
+          item === activeConversation
+            ? {
+                ...item,
+                rating: snapshot.rating,
+                feedback: snapshot.feedback,
+                responseFeedback: snapshot.responseFeedback,
+                messages,
+              }
+            : item,
+        )
       : [snapshot, ...existing];
 
     for (const key of existingKeys) {
