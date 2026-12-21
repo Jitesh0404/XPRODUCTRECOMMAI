@@ -125,7 +125,10 @@ export default function ChatPage() {
     }
     setSelectedProduct(product);
     setStage("budget");
-    addMessage("ai", product.response);
+    addMessage(
+      "ai",
+      "Please select your budget (500 - 1000, 1000 - 1500, 1500 - 2000)",
+    );
   };
 
   const submitBudget = (text) => {
