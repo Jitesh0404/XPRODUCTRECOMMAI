@@ -237,6 +237,9 @@ export default function ChatPage() {
               sx={{ justifyContent: "space-between", mt: 1.5 }}
             >
               <Button
+                id="save-button"
+                name="save"
+                aria-label="Save"
                 type="submit"
                 variant="outlined"
                 startIcon={<SaveRoundedIcon />}

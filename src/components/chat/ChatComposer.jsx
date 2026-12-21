@@ -20,6 +20,9 @@ export default function ChatComposer({ value, onChange, onSubmit, disabled }) {
           }}
         />
         <Button
+          id="ask-button"
+          name="ask"
+          aria-label="Ask"
           type="submit"
           variant="contained"
           disabled={disabled}

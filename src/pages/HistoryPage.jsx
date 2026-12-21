@@ -88,7 +88,9 @@ export default function HistoryPage() {
         </Card>
       ) : (
         <Stack spacing={1.5}>
-          {filtered.map((conversation) => (
+          {filtered.map((conversation) => {
+            const topic = conversation.messages.find((message) => message.role === "user")?.text || "Conversation";
+            return (
             <Card
               key={conversation.id}
               elevation={0}
@@ -102,7 +104,7 @@ export default function HistoryPage() {
                 >
                   <Box>
                     <Typography variant="subtitle1" fontWeight={750}>
-                      Conversation
+                      {topic}
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
                       {new Date(conversation.date).toLocaleString()}
@@ -121,11 +123,11 @@ export default function HistoryPage() {
                 )}
                 <Stack spacing={0.75} sx={{ mt: 2 }}>
                   {conversation.messages
-                    .filter((message) => message.role === "ai")
-                    .slice(-3)
+                    .slice(-8)
                     .map((message) => (
                       <Typography
                         key={message.id}
+                        data-role={message.role}
                         variant="body2"
                         color="text.secondary"
                         sx={{ whiteSpace: "pre-line" }}
@@ -136,7 +138,8 @@ export default function HistoryPage() {
                 </Stack>
               </CardContent>
             </Card>
-          ))}
+            );
+          })}
         </Stack>
       )}
     </Box>
