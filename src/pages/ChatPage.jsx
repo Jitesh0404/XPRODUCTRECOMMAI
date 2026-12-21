@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Box, Button, Card, CardContent, Stack } from "@mui/material";
 import RestartAltRoundedIcon from "@mui/icons-material/RestartAltRounded";
 import SaveRoundedIcon from "@mui/icons-material/SaveRounded";
+import { Link } from "react-router-dom";
 import products from "../data/products.json";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import ChatComposer from "../components/chat/ChatComposer";
@@ -244,6 +245,9 @@ export default function ChatPage() {
                 Save
               </Button>
               <Button
+                component={Link}
+                to="/"
+                href="/"
                 type="button"
                 variant="text"
                 startIcon={<RestartAltRoundedIcon />}

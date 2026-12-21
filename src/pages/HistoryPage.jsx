@@ -50,6 +50,9 @@ export default function HistoryPage() {
       >
         <Box>
           <Typography variant="h5" fontWeight={800}>
+            Previous Suggestions
+          </Typography>
+          <Typography variant="h6" fontWeight={700} sx={{ mt: 0.5 }}>
             Past Conversations
           </Typography>
           <Typography variant="body2" color="text.secondary">

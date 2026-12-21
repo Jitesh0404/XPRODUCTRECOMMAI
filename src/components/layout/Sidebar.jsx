@@ -29,10 +29,8 @@ export default function Sidebar() {
       </Typography>
       <List>
         <ListItemButton
-          component={Link}
-          to="/"
-          href="/"
           selected={location.pathname === "/"}
+          onClick={() => (window.location.pathname = "/")}
         >
           <ListItemIcon sx={{ minWidth: 36 }}>
             <ChatRoundedIcon />
