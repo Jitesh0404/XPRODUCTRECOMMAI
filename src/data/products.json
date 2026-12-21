@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Jeans",
+    "response": "Great choice! What budget range are you considering for jeans?",
+    "recommendations": [
+      { "min": 500, "max": 1000, "name": "Classic Slim Fit Jeans", "detail": "Comfortable everyday denim with a modern slim fit." },
+      { "min": 1001, "max": 2500, "name": "Premium Stretch Jeans", "detail": "Soft stretch fabric with durable stitching and a tailored cut." },
+      { "min": 2501, "max": 10000, "name": "Designer Selvedge Jeans", "detail": "Premium selvedge denim with long-lasting construction." }
+    ]
+  },
+  {
+    "name": "Smartphone",
+    "response": "I can help you find a smartphone. What budget range do you have?",
+    "recommendations": [
+      { "min": 500, "max": 1000, "name": "Essential 4G Smartphone", "detail": "Reliable calls, messaging, and everyday apps with 4G support." },
+      { "min": 1001, "max": 25000, "name": "Performance AMOLED Smartphone", "detail": "Fast processor, bright AMOLED display, and a capable camera." },
+      { "min": 25001, "max": 150000, "name": "Pro Camera Smartphone", "detail": "Flagship camera system, premium display, and strong all-day performance." }
+    ]
+  },
+  {
+    "name": "Laptop",
+    "response": "What budget range are you considering for a laptop?",
+    "recommendations": [
+      { "min": 500, "max": 1000, "name": "Compact Chromebook", "detail": "Lightweight laptop for browsing, documents, and online learning." },
+      { "min": 1001, "max": 60000, "name": "Everyday Performance Laptop", "detail": "Balanced power and portability for work, study, and entertainment." },
+      { "min": 60001, "max": 300000, "name": "Creator Workstation Laptop", "detail": "High-performance CPU, dedicated graphics, and a color-accurate display." }
+    ]
+  },
+  {
+    "name": "T-Shirt",
+    "response": "Sure! What budget range do you have for a T-Shirt?",
+    "recommendations": [
+      { "min": 500, "max": 1000, "name": "Cotton Essential T-Shirt", "detail": "Breathable cotton with a regular, comfortable fit." },
+      { "min": 1001, "max": 2500, "name": "Premium Mercerized T-Shirt", "detail": "Soft premium cotton with enhanced shape retention." },
+      { "min": 2501, "max": 10000, "name": "Designer Oversized T-Shirt", "detail": "Elevated fabric, distinctive construction, and an oversized silhouette." }
+    ]
+  }
+]
