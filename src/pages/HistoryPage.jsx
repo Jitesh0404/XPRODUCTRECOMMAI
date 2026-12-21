@@ -89,42 +89,42 @@ export default function HistoryPage() {
       ) : (
         <Stack spacing={1.5}>
           {filtered.map((conversation) => {
-            const topic = conversation.messages.find((message) => message.role === "user")?.text || "Conversation";
+            const topic =
+              conversation.messages.find((message) => message.role === "user")
+                ?.text || "Conversation";
             return (
-            <Card
-              key={conversation.id}
-              elevation={0}
-              sx={{ border: 1, borderColor: "divider" }}
-            >
-              <CardContent>
-                <Stack
-                  direction={{ xs: "column", sm: "row" }}
-                  spacing={1}
-                  sx={{ justifyContent: "space-between" }}
-                >
-                  <Box>
-                    <Typography variant="subtitle1" fontWeight={750}>
-                      {topic}
+              <Card
+                key={conversation.id}
+                elevation={0}
+                sx={{ border: 1, borderColor: "divider" }}
+              >
+                <CardContent>
+                  <Stack
+                    direction={{ xs: "column", sm: "row" }}
+                    spacing={1}
+                    sx={{ justifyContent: "space-between" }}
+                  >
+                    <Box>
+                      <Typography variant="subtitle1" fontWeight={750}>
+                        {topic}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        {new Date(conversation.date).toLocaleString()}
+                      </Typography>
+                    </Box>
+                    <Rating
+                      size="small"
+                      value={Number(conversation.rating) || 0}
+                      readOnly
+                    />
+                  </Stack>
+                  {conversation.feedback && (
+                    <Typography variant="body2" sx={{ mt: 1.5 }}>
+                      {conversation.feedback}
                     </Typography>
-                    <Typography variant="caption" color="text.secondary">
-                      {new Date(conversation.date).toLocaleString()}
-                    </Typography>
-                  </Box>
-                  <Rating
-                    size="small"
-                    value={Number(conversation.rating) || 0}
-                    readOnly
-                  />
-                </Stack>
-                {conversation.feedback && (
-                  <Typography variant="body2" sx={{ mt: 1.5 }}>
-                    {conversation.feedback}
-                  </Typography>
-                )}
-                <Stack spacing={0.75} sx={{ mt: 2 }}>
-                  {conversation.messages
-                    .slice(-8)
-                    .map((message) => (
+                  )}
+                  <Stack spacing={0.75} sx={{ mt: 2 }}>
+                    {conversation.messages.slice(-8).map((message) => (
                       <Typography
                         key={message.id}
                         data-role={message.role}
@@ -135,9 +135,9 @@ export default function HistoryPage() {
                         {message.text}
                       </Typography>
                     ))}
-                </Stack>
-              </CardContent>
-            </Card>
+                  </Stack>
+                </CardContent>
+              </Card>
             );
           })}
         </Stack>
