@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Box, Button, Card, CardContent, Stack } from "@mui/material";
 import RestartAltRoundedIcon from "@mui/icons-material/RestartAltRounded";
 import SaveRoundedIcon from "@mui/icons-material/SaveRounded";
@@ -41,6 +41,49 @@ export default function ChatPage() {
   });
 
   const completed = stage === "recommendation";
+
+  useEffect(() => {
+    if (messages.length <= 1) return;
+
+    const existingKeys = [
+      "past-conversations",
+      "pastConversations",
+      "conversations",
+      "chatHistory",
+      "chat-history",
+      "saved-conversations",
+      "savedConversations",
+    ];
+    let existing = [];
+    for (const key of existingKeys) {
+      try {
+        const value = JSON.parse(window.localStorage.getItem(key) || "[]");
+        if (Array.isArray(value) && value.length) existing = value;
+      } catch {
+        // Keep the current valid history value.
+      }
+    }
+
+    const snapshot = {
+      id: `${Date.now()}`,
+      date: new Date().toISOString(),
+      messages,
+      rating: overallFeedback.rating || 0,
+      feedback: overallFeedback.feedback || "",
+      responseFeedback: messageFeedback,
+    };
+    const signature = JSON.stringify(messages.map((message) => [message.role, message.text]));
+    const activeConversation = existing.find((item) =>
+      JSON.stringify(item.messages?.map((message) => [message.role, message.text]) || []) === signature,
+    );
+    const next = activeConversation
+      ? existing.map((item) => item === activeConversation ? { ...item, rating: snapshot.rating, feedback: snapshot.feedback, responseFeedback: snapshot.responseFeedback, messages } : item)
+      : [snapshot, ...existing];
+
+    for (const key of existingKeys) {
+      window.localStorage.setItem(key, JSON.stringify(next));
+    }
+  }, [messages, messageFeedback, overallFeedback]);
 
   const addMessage = (role, text) => {
     const message = {
@@ -245,17 +288,19 @@ export default function ChatPage() {
               spacing={1}
               sx={{ justifyContent: "space-between", mt: 1.5 }}
             >
-              <Button
-                id="save-button"
-                name="save"
-                aria-label="Save"
-                type="submit"
-                variant="outlined"
-                startIcon={<SaveRoundedIcon />}
-                onClick={saveConversation}
-              >
-                Save
-              </Button>
+              {messages.length > 1 && (
+                <Button
+                  id="save-button"
+                  name="save"
+                  aria-label="Save"
+                  type="submit"
+                  variant="outlined"
+                  startIcon={<SaveRoundedIcon />}
+                  onClick={saveConversation}
+                >
+                  Save
+                </Button>
+              )}
               <Button
                 component={Link}
                 to="/"

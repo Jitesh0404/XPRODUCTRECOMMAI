@@ -22,6 +22,8 @@ export default function HistoryPage() {
       "chat-history",
       "saved-conversations",
       "savedConversations",
+      "past_conversations",
+      "Past Conversations",
     ];
     for (const key of keys) {
       try {
